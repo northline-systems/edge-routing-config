@@ -25,9 +25,3 @@ The configuration is intentionally small enough to review in one sitting:
 uv run pytest
 uv run ruff check .
 ```
-
-To validate the nginx config in a container:
-
-```bash
-docker run --rm -v "$PWD/ansible/playbooks/files/nginx:/etc/nginx/conf.d:ro" nginx:1.27-alpine nginx -t
-```

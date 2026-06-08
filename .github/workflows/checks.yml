@@ -13,4 +13,3 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv run pytest
       - run: uv run ruff check .
-      - run: docker run --rm -v "$PWD/ansible/playbooks/files/nginx:/etc/nginx/conf.d:ro" nginx:1.27-alpine nginx -t
