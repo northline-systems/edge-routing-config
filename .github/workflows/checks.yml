@@ -1,0 +1,16 @@
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run pytest
+      - run: uv run ruff check .
+      - run: docker run --rm -v "$PWD/ansible/playbooks/files/nginx:/etc/nginx/conf.d:ro" nginx:1.27-alpine nginx -t
