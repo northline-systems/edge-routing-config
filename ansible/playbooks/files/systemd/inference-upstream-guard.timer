@@ -1,0 +1,11 @@
+[Unit]
+Description=Run inference upstream health guard
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=15s
+AccuracySec=5s
+Unit=inference-upstream-guard.service
+
+[Install]
+WantedBy=timers.target

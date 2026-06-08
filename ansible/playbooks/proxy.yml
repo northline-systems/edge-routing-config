@@ -8,7 +8,7 @@
         state: directory
         owner: www-data
         group: adm
-        mode: "0750"
+        mode: "0775"
       loop:
         - model-small
         - model-large
@@ -22,6 +22,35 @@
         mode: "0644"
         validate: "nginx -t -c /etc/nginx/nginx.conf"
       notify: Reload nginx
+
+    - name: Copy upstream guard scripts
+      ansible.builtin.copy:
+        src: "guard/{{ item }}"
+        dest: "/usr/local/sbin/{{ item }}"
+        owner: root
+        group: root
+        mode: "0755"
+      loop:
+        - inference-upstream-guard.sh
+        - inference-upstream-guard.py
+
+    - name: Copy upstream guard systemd units
+      ansible.builtin.copy:
+        src: "systemd/{{ item }}"
+        dest: "/etc/systemd/system/{{ item }}"
+        owner: root
+        group: root
+        mode: "0644"
+      loop:
+        - inference-upstream-guard.service
+        - inference-upstream-guard.timer
+
+    - name: Enable upstream guard timer
+      ansible.builtin.systemd:
+        name: inference-upstream-guard.timer
+        enabled: true
+        state: started
+        daemon_reload: true
 
   handlers:
     - name: Reload nginx
